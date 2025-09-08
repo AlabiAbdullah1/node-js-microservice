@@ -1,0 +1,11 @@
+const logger= require("./logger")
+const mongoose= require("mongoose")
+
+const dbConnection= async () => {
+    mongoose.connect(process.env.MONGODB_URI)
+    .then(() => logger.info("Connected to mongodb"))
+    .catch((e) => {
+        logger.error("Mongo connection error", e)  ;
+        process.exit(1);
+    })
+}
