@@ -10,6 +10,6 @@ RUN npm ci --only=production
 
 COPY . .
 
-EXPOSE 3004
+EXPOSE 8004
 
 CMD ["node", "src/server.js"]
